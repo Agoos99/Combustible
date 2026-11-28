@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Combustible: planificá tu alimentación semanal según tus clases y ensayos de danza.">
 <meta name="theme-color" content="#F1EFEA">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Combustible">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Combustible · Nutrición para bailarines</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#F1EFEA;--surface:#FFFFFF;--ink:#1E2528;--muted:#5E696D;--line:#D9D6CE;
-  --accent:#C9566B;--accent-ink:#FFFFFF;--soft:#F6DDE1;--sage:#4F7A66;--sage-soft:#DCE9E1;
+  --accent:#AD3D52;--accent-ink:#FFFFFF;--soft:#F6DDE1;--sage:#4F7A66;--sage-soft:#DCE9E1;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -43,11 +49,11 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .field label{color:var(--muted);font-size:.95rem}
 input[type=time]{font:600 1.1rem "Instrument Sans",sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .tl{list-style:none;margin:0 0 26px;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:46px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.tl li{display:grid;grid-template-columns:44px 1fr;gap:20px;padding:8px 0;align-items:start}
+.tl::before{content:"";position:absolute;left:61px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:50px 1fr;gap:30px;padding:8px 0;align-items:start}
 .tl time{font:700 .95rem "Bricolage Grotesque",sans-serif;padding-top:12px;text-align:right}
 .step{position:relative;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit}
-.step::before{content:"";position:absolute;left:-26px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.step::before{content:"";position:absolute;left:-24px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
 .step b{display:block;font-weight:600}
 .step span{color:var(--muted);font-size:.92rem}
 .step.event{background:var(--soft);border-color:transparent}
@@ -100,6 +106,30 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
 .days button.today::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--accent)}
 .card .lnk{margin-top:6px;padding-left:0}
 .langbar{display:flex;justify-content:flex-end;margin-bottom:8px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lk{width:.95em;height:.95em;vertical-align:-.12em;margin-left:6px;flex:none}
+.days .lk{position:absolute;top:3px;right:3px;width:9px;height:9px;margin:0;opacity:.75}
+.prim{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 18px;font:600 1rem "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none}
+.prim:focus-visible,.dx:focus-visible,.lockrow:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pbox{background:var(--soft);border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.pbox.on{background:var(--sage-soft);font-size:.95rem}
+.pbox .note{margin:8px 0 0}
+.lockrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;font:600 1rem "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer}
+.lockrow .lk{color:var(--accent);margin:0}
+dialog{border:0;border-radius:20px;padding:22px 20px 20px;width:calc(100vw - 28px);max-width:480px;max-height:calc(100dvh - 28px);overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,24,26,.6)}
+.dx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer;border-radius:12px}
+#premTitle{padding-right:40px}
+#premList{list-style:none;padding:0;margin:12px 0 14px}
+#premList li{padding-left:28px;position:relative;margin-bottom:9px}
+#premList li::before{content:"";position:absolute;left:5px;top:.5em;width:11px;height:6px;border-left:2.5px solid var(--sage);border-bottom:2.5px solid var(--sage);transform:rotate(-45deg)}
+.price{font:700 1.4rem "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.codebox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.codebox label{font-weight:600;display:block;margin-bottom:8px}
+#code{flex:1;min-width:0;font:600 1.05rem "Instrument Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.care.pro{margin-top:22px;font-size:.9rem}
+.okm{color:var(--sage)!important;font-weight:600}.errm{color:var(--accent)!important;font-weight:600}
 </style>
 </head>
 <body>
@@ -108,6 +138,7 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
   <section id="hoy">
     <h1>Combustible</h1>
     <p class="sub" data-t>Armá tu semana: cada día tiene sus propias clases y horarios, y la comida se organiza alrededor.</p>
+    <div id="premBox"></div>
     <div class="days" id="days" role="group" aria-label="Día de la semana"></div>
     <h2 data-t>Tu nivel</h2>
     <div class="chips" id="levels" role="group" aria-label="Nivel"></div>
@@ -120,7 +151,7 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
         <label for="wake" data-t>Me despierto</label><input type="time" id="wake">
         <label for="bed" data-t>Me acuesto</label><input type="time" id="bed">
       </div>
-      <div class="row" style="margin:14px 0 0"><select id="copyTo" aria-label="Copiar este día"></select><span class="note" id="copyMsg"></span></div>
+      <div class="row" style="margin:14px 0 0"><button class="add" id="copyLock" type="button" hidden></button><select id="copyTo" aria-label="Copiar este día"></select><span class="note" id="copyMsg"></span></div>
     </div>
     <div class="panel">
       <h3 data-t>Clases y ensayos</h3>
@@ -146,7 +177,7 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
     <p class="sub" data-t>Opciones simples para llevar en el bolso. Elegí cómo comés y las sugerencias se ajustan, también en tu rutina de Hoy.</p>
     <h2 data-t>Tu alimentación</h2>
     <div class="chips" id="diets" role="group" aria-label="Alimentación"></div>
-    <p class="note" id="dietNote" hidden data-t>En productos envasados, buscá siempre el sello sin TACC. La avena común puede tener trazas de gluten: elegí una certificada.</p>
+    <p class="note" id="dietNote" hidden data-t>En productos envasados, buscá siempre el símbolo «Sin TACC» o «libre de gluten». En Argentina, TACC significa trigo, avena, cebada y centeno: las personas celíacas también evitan la avena. Confirmá cada receta con tu profesional.</p>
     <div id="ideaList"></div>
     <div class="panel">
       <h3 data-t>¿Terminó la semana?</h3>
@@ -165,6 +196,7 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
       <b data-t>Una nota importante.</b> <span data-t>Esta app no cuenta calorías ni propone bajar de peso. Si sentís culpa al comer, miedo a ciertos alimentos o pensás todo el día en la comida, hablá con un profesional de la salud o un nutricionista deportivo. No tenés que esperar a que sea «grave».</span>
     </div>
   </section>
+  <aside class="care pro" id="proNote"><b data-t>Importante.</b> <span data-t>Combustible es una guía general y no reemplaza la opinión de un médico ni de un nutricionista. Si tenés celiaquía, alergias, intolerancias, embarazo u otra condición de salud, o si vas a cambiar mucho tu alimentación, consultá primero con un profesional.</span></aside>
 </main>
 
 <nav class="tabs" role="tablist">
@@ -172,6 +204,23 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
   <button role="tab" data-tab="ideas" aria-selected="false" data-t>Ideas</button>
   <button role="tab" data-tab="aprender" aria-selected="false" data-t>Aprender</button>
 </nav>
+
+<dialog id="premDlg" aria-labelledby="premTitle">
+  <button type="button" class="dx" id="premX" aria-label="Cerrar">✕</button>
+  <h2 id="premTitle">Combustible Premium</h2>
+  <p class="note" id="premWhy" hidden></p>
+  <p id="premLead" style="margin:10px 0 0;font-weight:600"></p>
+  <ul id="premList"></ul>
+  <p class="price" id="premPrice" hidden></p>
+  <a class="prim" id="buyBtn" hidden target="_blank" rel="noopener"></a>
+  <div class="codebox">
+    <label for="code" id="codeLbl"></label>
+    <div class="row" style="margin:0"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CB-XXXX-XXXX"><button type="button" class="prim" id="actBtn"></button></div>
+    <p class="note" id="codeMsg" role="status" style="margin:10px 0 0"></p>
+  </div>
+  <p class="note" id="premFine" style="margin:12px 0 0"></p>
+  <p class="note" id="premPro" style="margin:8px 0 0"></p>
+</dialog>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -193,7 +242,7 @@ const PRE={
 const mkDay=(type,wake)=>({type,wake,bed:"23:00",classes:PRE[type].c.map(c=>({...c})),over:{},done:{}});
 let state={diets:[],seed:0,offs:{},level:1,sel:TODAY,days:null,cups:0,day:today};
 try{const s=JSON.parse(localStorage.getItem("combustible3")||"null");if(s)state={...state,...s};}catch(e){}
-if(!state.days){state.days={};for(let i=0;i<7;i++)state.days[i]=i===6?mkDay("largo","08:30"):i===0?mkDay("descanso","09:00"):mkDay("normal","07:30");}
+if(!state.days){state.days={};for(let i=0;i<7;i++)state.days[i]=i===6?mkDay("normal","08:30"):i===0?mkDay("descanso","09:00"):mkDay("normal","07:30");}
 if(state.day!==today){state.cups=0;Object.values(state.days).forEach(d=>d.done={});state.day=today;}
 state.sel=TODAY;
 const LANGS={es:"Español",en:"English",pt:"Português"};
@@ -213,7 +262,7 @@ const TR=[
 ["Una base orientativa según tu nivel. Si ensayás mucho o hace calor, tomá más. La orina clara es una buena señal.","A rough guide based on your level. If you rehearse a lot or it’s hot, drink more. Pale urine is a good sign.","Uma referência de acordo com seu nível. Se ensaiar muito ou fizer calor, beba mais. Urina clara é um bom sinal."],
 ["Opciones simples para llevar en el bolso. Elegí cómo comés y las sugerencias se ajustan, también en tu rutina de Hoy.","Simple options to carry in your bag. Choose how you eat and the suggestions adjust, including in your Today routine.","Opções simples para levar na bolsa. Escolha como você come e as sugestões se ajustam, inclusive na sua rotina de Hoje."],
 ["Tu alimentación","How you eat","Sua alimentação"],
-["En productos envasados, buscá siempre el sello sin TACC. La avena común puede tener trazas de gluten: elegí una certificada.","On packaged products, always look for the gluten-free label. Regular oats may contain traces of gluten: choose certified ones.","Em produtos embalados, procure sempre o selo sem glúten. A aveia comum pode ter traços de glúten: escolha uma certificada."],
+["En productos envasados, buscá siempre el símbolo «Sin TACC» o «libre de gluten». En Argentina, TACC significa trigo, avena, cebada y centeno: las personas celíacas también evitan la avena. Confirmá cada receta con tu profesional.", "On packaged products, always look for the “Sin TACC” or gluten-free label. In Argentina, TACC stands for wheat, oats, barley and rye, so people with celiac disease also avoid oats. Confirm every recipe with your health professional.", "Em produtos embalados, procure sempre o selo «Sin TACC» ou «sem glúten». Na Argentina, TACC significa trigo, aveia, cevada e centeio, e por isso pessoas celíacas também evitam a aveia. Confirme cada receita com seu profissional de saúde."],
 ["¿Terminó la semana?","Is the week over?","A semana acabou?"],
 ["Si querés variar, cambiá todas las comidas sugeridas por otras nuevas. Si te gustan las de ahora, dejalas como están.","If you want variety, swap all suggested meals for new ones. If you like the current ones, leave them as they are.","Se quiser variar, troque todas as refeições sugeridas por novas. Se gostar das atuais, deixe como estão."],
 ["Cambiar comidas de la semana","Change this week’s meals","Trocar as refeições da semana"],
@@ -277,6 +326,48 @@ const TR=[
 ["Como de todo","I eat everything","Como de tudo"],["Vegetariana","Vegetarian","Vegetariana"],["Vegana","Vegan","Vegana"],["Celíaca (sin TACC)","Celiac (gluten-free)","Celíaca (sem glúten)"],["Sin lactosa","Lactose-free","Sem lactose"],
 ["Además, si corresponde","Also, if it applies","Além disso, se for o caso"],
 ["Para empezar el día","To start the day","Para começar o dia"],["Antes de bailar","Before dancing","Antes de dançar"],["Carbohidrato fácil","Easy carbs","Carboidrato fácil"],["Durante ensayos","During rehearsals","Durante ensaios"],["Energía rápida","Quick energy","Energia rápida"],["Después de bailar","After dancing","Depois de dançar"],["Almuerzo y cena","Lunch and dinner","Almoço e jantar"],["Plato base","Main dish","Prato principal"],["Entre comidas","Between meals","Entre refeições"],["Otras ideas","More ideas","Mais ideias"]
+,
+["Desbloqueá todo con Premium", "Unlock everything with Premium", "Desbloqueie tudo com o Premium"],
+["Gratis incluye la rutina completa de hoy, el nivel principiante, algunas ideas para cada alimentación y los consejos esenciales.", "Free includes today’s full routine, the beginner level, a few ideas for each way of eating and the essential tips.", "O grátis inclui a rotina completa de hoje, o nível iniciante, algumas ideias para cada alimentação e as dicas essenciais."],
+["Con Premium tenés:", "With Premium you get:", "Com o Premium você tem:"],
+["Tu semana completa, de lunes a domingo, con días largos, livianos y de descanso", "Your full week, Monday to Sunday, with long, light and rest days", "Sua semana completa, de segunda a domingo, com dias longos, leves e de descanso"],
+["Niveles intermedio y profesional, con más recargas y porciones a medida", "Intermediate and professional levels, with more refuels and tailored portions", "Níveis intermediário e profissional, com mais recargas e porções sob medida"],
+["Todas las clases y ensayos que necesites en un día", "As many classes and rehearsals as you need in a day", "Quantas aulas e ensaios você precisar em um dia"],
+["Muchas más ideas para alimentación vegetariana, vegana, celíaca (sin TACC) y sin lactosa", "Many more ideas for vegetarian, vegan, celiac (gluten-free) and lactose-free eating", "Muito mais ideias para alimentação vegetariana, vegana, celíaca (sem glúten) e sem lactose"],
+["Otras ideas sin límite y comidas nuevas cada semana", "Unlimited extra ideas and new meals every week", "Ideias extras sem limite e refeições novas toda semana"],
+["Todos los consejos de nutrición de Aprender", "All the nutrition tips in Learn", "Todas as dicas de nutrição em Aprender"],
+["Un ebook de regalo", "A free ebook as a bonus", "Um ebook de brinde"],
+["Comprar Premium", "Get Premium", "Comprar Premium"],
+["Tu código de activación", "Your activation code", "Seu código de ativação"],
+["Activar", "Activate", "Ativar"],
+["Cerrar", "Close", "Fechar"],
+["Revisá el código: no es válido.", "Check the code: it isn’t valid.", "Confira o código: ele não é válido."],
+["Este código ya se usó en este dispositivo.", "This code was already used on this device.", "Este código já foi usado neste dispositivo."],
+["Este código ya está activo.", "This code is already active.", "Este código já está ativo."],
+["¡Listo! Premium activo por 30 días.", "Done! Premium is active for 30 days.", "Pronto! Premium ativo por 30 dias."],
+["Premium activo", "Premium active", "Premium ativo"],
+["Vence hoy", "Expires today", "Vence hoje"],
+["Vence en 1 día", "Expires in 1 day", "Vence em 1 dia"],
+["Vence en {n} días", "Expires in {n} days", "Vence em {n} dias"],
+["Tu Premium venció. Ingresá un código nuevo para seguir.", "Your Premium has expired. Enter a new code to continue.", "Seu Premium venceu. Digite um novo código para continuar."],
+["Cada código se usa una sola vez y dura 30 días desde que lo activás.", "Each code can be used once and lasts 30 days from activation.", "Cada código é usado uma única vez e dura 30 dias a partir da ativação."],
+["Agregar otro código", "Add another code", "Adicionar outro código"],
+["Tenés más clases guardadas. Con Premium las ves todas.", "You have more saved classes. With Premium you see them all.", "Você tem mais aulas salvas. Com o Premium você vê todas."],
+["Tu ebook", "Your ebook", "Seu ebook"],
+["Abrir ebook", "Open ebook", "Abrir ebook"],
+["Planificá toda la semana con Premium.", "Plan your whole week with Premium.", "Planeje a semana toda com o Premium."],
+["Los niveles intermedio y profesional son parte de Premium.", "The intermediate and professional levels are part of Premium.", "Os níveis intermediário e profissional fazem parte do Premium."],
+["Con Premium tenés muchas más ideas para tu alimentación.", "With Premium you get many more ideas for your diet.", "Com o Premium você tem muito mais ideias para a sua alimentação."],
+["Las ideas ilimitadas son parte de Premium.", "Unlimited ideas are part of Premium.", "As ideias ilimitadas fazem parte do Premium."],
+["Este consejo es parte de Premium.", "This tip is part of Premium.", "Esta dica faz parte do Premium."],
+["En la versión gratis podés cargar hasta 2 clases por día.", "On the free version you can add up to 2 classes per day.", "Na versão grátis você pode adicionar até 2 aulas por dia."],
+["El día largo es parte de Premium.", "The long day is part of Premium.", "O dia longo faz parte do Premium."],
+["Copiar días es parte de Premium.", "Copying days is part of Premium.", "Copiar dias faz parte do Premium."],
+["Estas son todas las opciones para tu alimentación.","These are all the options for your diet.","Estas são todas as opções para a sua alimentação."],
+["Importante.", "Important.", "Importante."],
+["Combustible es una guía general y no reemplaza la opinión de un médico ni de un nutricionista. Si tenés celiaquía, alergias, intolerancias, embarazo u otra condición de salud, o si vas a cambiar mucho tu alimentación, consultá primero con un profesional.", "Combustible is a general guide and does not replace the opinion of a doctor or a nutritionist. If you have celiac disease, allergies, intolerances, are pregnant or have any other health condition, or if you plan to change your diet a lot, check with a professional first.", "O Combustible é um guia geral e não substitui a opinião de um médico ou de um nutricionista. Se você tem doença celíaca, alergias, intolerâncias, está grávida ou tem outra condição de saúde, ou se vai mudar muito sua alimentação, consulte primeiro um profissional."],
+["Combustible no reemplaza la consulta con un profesional de la salud.", "Combustible does not replace a consultation with a health professional.", "O Combustible não substitui a consulta com um profissional de saúde."],
+["Con Premium: {n} opciones más", "With Premium: {n} more options", "Com o Premium: mais {n} opções"]
 ];
 const MAP={en:{},pt:{}};TR.forEach(r=>{MAP.en[r[0]]=r[1];MAP.pt[r[0]]=r[2];});
 const T=(s,o)=>{let r=LANG==="es"?s:(MAP[LANG][s]!==undefined?MAP[LANG][s]:s);if(o)for(const k in o)r=r.split("{"+k+"}").join(o[k]);return r;};
@@ -294,6 +385,8 @@ pos:["Vitamina de leite, banana e aveia","Sanduíche de frango com legumes","Iog
 plato:["Milanesa de frango assada com arroz e salada","Macarrão com molho de tomate e carne magra","Peixe assado com purê de abóbora","Frango com arroz e legumes salteados","Lentilhas com arroz e legumes","Torta de espinafre e ovo","Grão-de-bico ao curry com arroz","Macarrão de arroz salteado com tofu e legumes","Omelete de legumes com purê de batata","Ensopado de lentilhas com cenoura e batata","Hambúrguer de lentilha com salada e arroz","Polenta com molho de tomate e queijo","Salteado de quinoa com legumes e tofu","Macarrão sem glúten com molho de tomate e frango","Macarrão sem glúten com legumes e queijo"],
 mer:["Fruta com iogurte","Torrada com cream cheese","Torrada com abacate","Vitamina de frutas com leite","Punhado de castanhas e uma fruta","Bolo de banana caseiro","Biscoitos de arroz com homus","Chá com torradas e geleia","Queijo fresco com doce de batata-doce","Pipoca caseira com pouco óleo"]}
 };
+const MORE_TR={en:{"des": ["Gluten-free toast with avocado and seeds", "Banana, berry and almond milk smoothie", "Chia pudding with plant milk and fruit", "Creamy polenta with plant milk, cinnamon and banana", "Quinoa bowl with plant milk, apple and cinnamon", "Gluten-free toast with peanut butter and banana", "Coconut yogurt with fruit and seeds", "Banana and egg pancakes with jam", "Veggie omelet with gluten-free toast"], "pre": ["Apple slices with almond butter", "Rice crackers with peanut butter and banana", "Dates stuffed with peanut butter"], "dur": ["Dried figs and almonds", "Diluted orange juice with a pinch of salt", "Mango or pineapple chunks"], "pos": ["Rice bowl with chickpeas and roasted vegetables", "Baked potato or sweet potato with black beans and avocado", "Quinoa with lentils, carrot and spinach", "Green smoothie of spinach, banana and almond milk with chia", "Pumpkin soup with roasted chickpeas", "Corn tortillas with black beans, avocado and tomato", "Rice with shredded chicken and vegetables", "Tuna, potato and hard-boiled egg salad"], "plato": ["Rice with black beans, corn and bell pepper", "Vegetable soup with lentils and rice", "Polenta with tomato sauce and sautéed mushrooms"], "mer": ["Fruit with almond butter", "Apple compote with cinnamon and walnuts", "Rice cakes with avocado and tomato", "Date and coconut bites", "Carrot and cucumber with hummus", "Banana and rice flour muffin"]},pt:{"des": ["Torradas de pão sem glúten com abacate e sementes", "Vitamina de banana, frutas vermelhas e leite de amêndoas", "Pudim de chia com bebida vegetal e fruta", "Polenta cremosa com bebida vegetal, canela e banana", "Tigela de quinoa com bebida vegetal, maçã e canela", "Torrada sem glúten com pasta de amendoim e banana", "Iogurte de coco com frutas e sementes", "Panquecas de banana e ovo com geleia", "Omelete de legumes com torrada sem glúten"], "pre": ["Fatias de maçã com pasta de amêndoas", "Biscoitos de arroz com pasta de amendoim e banana", "Tâmaras recheadas com pasta de amendoim"], "dur": ["Figos secos e amêndoas", "Suco de laranja diluído com uma pitada de sal", "Pedaços de manga ou abacaxi"], "pos": ["Tigela de arroz com grão-de-bico e legumes assados", "Batata ou batata-doce assada com feijão-preto e abacate", "Quinoa com lentilhas, cenoura e espinafre", "Vitamina verde de espinafre, banana e leite de amêndoas com chia", "Creme de abóbora com grão-de-bico crocante", "Tortilhas de milho com feijão-preto, abacate e tomate", "Arroz com frango desfiado e legumes", "Salada de atum, batata e ovo cozido"], "plato": ["Arroz com feijão-preto, milho e pimentão", "Sopa de legumes com lentilhas e arroz", "Polenta com molho de tomate e cogumelos salteados"], "mer": ["Fruta com pasta de amêndoas", "Compota de maçã com canela e nozes", "Bolachas de arroz com abacate e tomate", "Bolinhas de tâmaras e coco", "Cenoura e pepino com homus", "Muffin de banana e farinha de arroz"]}};
+for(const L in MORE_TR)for(const c in MORE_TR[L])EXTRA[L][c].push(...MORE_TR[L][c]);
 const nm=(cat,e)=>LANG==="es"?e[0]:(EXTRA[LANG][cat][e[2]]||e[0]);
 const LX={
 en:[{q:"Why are carbohydrates your allies?",a:"<p>They are the main fuel for classes and intense rehearsals. Without enough of them you get tiredness, dizziness, clumsiness and a higher risk of injury. Include a carbohydrate at every meal: rice, pasta, bread, potato, oats, fruit.</p>"},
@@ -318,17 +411,87 @@ function applyLang(){
   fillCopy();$("lang").value=LANG;renderStatic();renderAll();
 }
 const D=()=>state.days[state.sel];
+const CONFIG={price:"US$12",buyUrl:"",showEbook:false,ebookUrl:"",days:30};
+const HASHES=["323f401d8d0aa4bd87cc0eb0961dcac5915e78673eaa1dba12da8e9abb65083f", "23f59750b4f7820d84aebc879867a02e14c5c25dde31e3c6ae5143563bc92653", "2f688d1c2b1055ae4fc8df8df5867b4885fad50fdfa3bc3244bcb42cac6c27b7", "d31bb072459a5e2a3b0b90b947c04b9983a5f69cfeb367e89148f1ed212a323d", "42508b32e3aaf73eb681c71fbe047c214180c8f8c421d1b92f5343e638f2decc", "16cefd7cc9fb2104f8ed3269bd16d8a9d366f03c74b5bb04d3344616af67f30d", "31c362c03a08f6c2fc25dcd1d7e6ae771b16175ec054aba9b40f2d97f7ae6c63", "af782e965218182911ee07fcec53ca8cfd5a79fa7da404dd322a9c336ea42c83", "3f6240e871e8afedadae069b165683c34a444750d362c807db63bd63d1803765", "342c12245bbcc85f385049419f01f907a12ac75b6f3de707574bdcd38fa484f4", "ca21d31047508ec082ee0c6f9b5f9b2260f65c5fdc65f2dc80144fa3dbd1def0", "13a9301124b8057f129d8bb7b4824095d2581aae5aa6f5c28d82beb7b2de2f2c", "e117d0213b92fdcecb50c08a9af85493499baeb23d5c9057c49735e322c374b3", "5a930e81884a3c06e8e0fec35ff9f4856d018739131f7d15441b1c19d5bd8834", "9784d45025ae3e53056f8ac15c1dfaabb67ee0758e5fafa89411336412918071", "c6989ebdf856804740e8056ee6719f55d8e8e674f1566b72c8b2bb5719c8a61a", "1405cce515c948c3f01af275d635272676615ce2d1c12fe95dbe17dd60b4f691", "46d91ccf559a718d5f91a9b150e55c356e5d06f4bdfca063e599b4667bdb96a9", "5b7bf38c512356c426262a156afd880e0f057f2c99626bf277c62b22cfd91c66", "05c641685dc365fad05317248ac03685b2a583220ef13bd95b3de55fc1818512", "6ff680b44facef972a6fba15604af3ddb48385ab47c58ea83306ce3ec61717a5", "e2b60fe4964d492b129e2d5fe0e4b6b321bc5ff62ed9815b1347c55854955602", "425dc267d0cb1877fe184b7586a72fd411fe4134c34cd3da6b3b5f59257761dc", "7411c186a02fbb9818e622cb16c8111024d4ca634af0b63fd35b40aae4b97274", "48fcad514e4833c27f83fa6d7cbc10f8cb2b24fdee49b5a398e6f5a8446aecf4", "62f2928ea45b5be99537d716f00409daab4fe70c7599f87c2500adce158951f6", "0b97f9bb697ce05884ae6aee07d423e5283a17f8c4c6f866ea3d3fcaa2c50a42", "0c02e99afec7ce8f174fb8c8ab93c4493a20d72b6fb91f07075b0d9afc5f333c", "22616ef6cc76e04e2bfc372ae9fa53c937bd88e8cd5fa948b8f40fe606109027", "c1bea56f140309f4b22822efc35b136cc11376f4d6a14f59ab1c018676b1d116", "6c2c8a2b7a536aa9dc9b7efb06c1e9e1bfc35fa7845d76c2edbf0cb8bd51c850", "0ab580d57211647d4b4669667faff7b1638f1770fb1a366fae85c999d52eeb35", "a067bd229ecb36b087c88081fbc3303e53a5a46a37f947ff608b9b614a5716bc", "556ea0d3e440bb7bb46910be9121c472c1d3d061e35fdc43ff16de1c169e64b3", "8b09d3ba808bfa782f86f7fedfe0c76437d3306924aa1d17a992a97586712f72", "8d08bb060986ae3d08b11994d35851ee9b8c2b1209499fbf5d740f503c572ce0", "5704ef4c5c89b74a1bd1282ce3fba2383ed9d10502979d01b9deaa77806e2c08", "eefacddb13df69273aa150ac7d4c049807754be9fbd33f51846f94e2628dd508", "36d7373cf73d2ec5fcf1ed786ee54cd04ee23752202658601ee9f44ed898321c", "024aebd1165e434593cec9b1a4b5e4d8bbfa134a125d3feb14267c613f38c024", "760d4788304367c2b5bbaa07851bfef1c64d72ac238aa5e95cab3f73ad766b8e", "1ccef3980b2c5ee939ca6940fc8f6c2bbfec2e4ceb103105f3ea3c0ad2e1a9c3", "104b51f3509ece6d1c30296c85110e3669e91cb91c1ef62533c497e8f305657b", "252a2ee1b1bbefcb5e55a9e8bb32419842764b8abf2efdabaaa2dc7ff51ab16f", "f93b1409b0447215c898234de1fb03f749a45df352fcb4062667b12269889c3a", "57384e9b514313b5f80155d700f22bb21d7bf5a9448436660f745d365da914e2", "592357b644fafaad4b75fcf517a2f23bc5d330da7a23c93734a6805936be81db", "b25f13b1cc658d9cf765e3255bb025f80b7bbf5676bae8f54331335a3b6adb45", "1aa7b829fc8245d96b4b138341df59c708c53da5744e04e27918ba6801dc33ac", "27c8d9d75141f3e527c55b17d8f34544d905d3d51db6a7ae0c2a81b2b1d38963", "3f2042476044751a0001b434ee13dd014f86761d2adc98416ca0f0ddbc7d5e33", "688d55294b052cc23167b55db3d9e92b7eb9e90eef234cb272551660e86dc75c", "27e3d4ebf752a1dba1fe0c6b10e114f26741c65289fb604a461950d214b2fc2a", "4e3d1cc682a56fece11ca68557b561bfcfaba4d73257e213d5ed01fdff33da52", "117a6f9c450c97d539ed367d1558f9873738e4a1cb0953a7220e48af66c3cd85", "81dc671225a0f445217c8413b96e2c83fb8d442f3b2e09d19f8919af6bff4c00", "5f0428d738650ae57e201b9f8872aed2f94bed99c0db5ded465d7168ae737954", "262404e47d8929ce118ebe82eeba9585f7c82ae77d561ea38dbc09e760455c46", "e20f9bb9edcdf745573dbed44fd2785e8cdf584c599c751ce7b4aee39487e3a4", "2705697bf1dfcff834a187f28211ad2da6521b887c03dcdd079ebda10b403146"];
+function sha256(s){
+  const m=[],e=unescape(encodeURIComponent(s));for(let i=0;i<e.length;i++)m.push(e.charCodeAt(i));
+  const L=m.length*8;m.push(0x80);while(m.length%64!==56)m.push(0);
+  m.push(0,0,0,0,(L>>>24)&255,(L>>>16)&255,(L>>>8)&255,L&255);
+  const K=[],pr=[];for(let n=2;pr.length<64;n++){let q=true;for(let i=2;i*i<=n;i++)if(n%i===0){q=false;break;}if(q)pr.push(n);}
+  pr.forEach((n,i)=>{K[i]=(Math.cbrt(n)%1)*4294967296|0;});
+  let H=pr.slice(0,8).map(n=>(Math.sqrt(n)%1)*4294967296|0);
+  const R=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<m.length;o+=64){
+    const w=[];for(let i=0;i<16;i++)w[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for(let i=16;i<64;i++){const a=R(w[i-15],7)^R(w[i-15],18)^(w[i-15]>>>3),b=R(w[i-2],17)^R(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+a+w[i-7]+b)|0;}
+    let [a,b,c,d,f,g,k,l]=H;
+    for(let i=0;i<64;i++){
+      const S1=R(f,6)^R(f,11)^R(f,25),ch=(f&g)^(~f&k),t1=(l+S1+ch+K[i]+w[i])|0,S0=R(a,2)^R(a,13)^R(a,22),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)|0;
+      l=k;k=g;g=f;f=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    const V=[a,b,c,d,f,g,k,l];H=H.map((x,i)=>(x+V[i])|0);
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+const PK="combustible_prem";
+let PREM={until:0,used:{}};
+try{const p=JSON.parse(localStorage.getItem(PK)||"null");if(p&&typeof p==="object")PREM={until:+p.until||0,used:(p.used&&typeof p.used==="object")?p.used:{}};}catch(e){}
+function saveP(){try{localStorage.setItem(PK,JSON.stringify(PREM));}catch(e){}}
+const isPrem=()=>PREM.until>Date.now();
+const daysLeft=()=>Math.max(0,Math.ceil((PREM.until-Date.now())/864e5));
+const lvl=()=>isPrem()?state.level:0;
+const vis=()=>isPrem()?D().classes:D().classes.slice(0,2);
+const dietsE=()=>state.diets;
+const LOCK='<svg class="lk" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 7V5a4 4 0 118 0v2h.5A1.5 1.5 0 0114 8.5v5a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 13.5v-5A1.5 1.5 0 013.5 7H4zm1.5 0h5V5a2.5 2.5 0 00-5 0v2z"/></svg><span class="sr"> (Premium)</span>';
+const FREE_LEARN=[0,4,6];
+const bedAt=(w,b)=>{const W=toMin(w);let B=toMin(b);if(B<=W)B+=1440;return Math.max(B,W+120);};
+function activate(raw){
+  const c=String(raw||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!/^CB[A-Z0-9]{8}$/.test(c))return "bad";
+  const hh=sha256("combustible|"+c);
+  if(HASHES.indexOf(hh)<0)return "bad";
+  const prev=PREM.used[hh],now=Date.now();
+  if(prev&&prev>now)return "active";
+  if(prev)return "used";
+  PREM.until=Math.max(PREM.until||0,now)+CONFIG.days*864e5;PREM.used[hh]=PREM.until;saveP();return "ok";
+}
+const WHY={week:"Planificá toda la semana con Premium.",level:"Los niveles intermedio y profesional son parte de Premium.",diet:"Con Premium tenés muchas más ideas para tu alimentación.",ideas:"Las ideas ilimitadas son parte de Premium.",learn:"Este consejo es parte de Premium.",classes:"En la versión gratis podés cargar hasta 2 clases por día.",longday:"El día largo es parte de Premium.",copy:"Copiar días es parte de Premium."};
+let why="";
+function leftTxt(){const n=daysLeft();return n<=1?(n<1?T("Vence hoy"):T("Vence en 1 día")):T("Vence en {n} días",{n:n});}
+function renderDlg(){
+  $("premX").setAttribute("aria-label",T("Cerrar"));
+  $("premWhy").hidden=!why;$("premWhy").textContent=why?T(WHY[why]):"";
+  $("premLead").textContent=T("Con Premium tenés:");
+  const it=["Tu semana completa, de lunes a domingo, con días largos, livianos y de descanso","Niveles intermedio y profesional, con más recargas y porciones a medida","Todas las clases y ensayos que necesites en un día","Muchas más ideas para alimentación vegetariana, vegana, celíaca (sin TACC) y sin lactosa","Otras ideas sin límite y comidas nuevas cada semana","Todos los consejos de nutrición de Aprender"];
+  if(CONFIG.showEbook)it.push("Un ebook de regalo");
+  $("premList").innerHTML=it.map(s=>`<li>${T(s)}</li>`).join("");
+  $("premPrice").hidden=!CONFIG.price;$("premPrice").textContent=CONFIG.price;
+  $("buyBtn").hidden=!CONFIG.buyUrl;if(CONFIG.buyUrl){$("buyBtn").href=CONFIG.buyUrl;$("buyBtn").textContent=T("Comprar Premium");}
+  $("codeLbl").textContent=T("Tu código de activación");$("actBtn").textContent=T("Activar");
+  $("premFine").textContent=T("Cada código se usa una sola vez y dura 30 días desde que lo activás.");
+  $("premPro").textContent=T("Combustible no reemplaza la consulta con un profesional de la salud.");
+  $("codeMsg").className="note";$("codeMsg").textContent=isPrem()?T("Premium activo")+" · "+leftTxt():"";
+}
+function openPrem(r){why=r||"";renderDlg();$("code").value="";const d=$("premDlg");try{d.showModal();}catch(e){d.setAttribute("open","");}}
+function closePrem(){const d=$("premDlg");try{d.close();}catch(e){d.removeAttribute("open");}}
+function renderPrem(){
+  const b=$("premBox");
+  if(isPrem())b.innerHTML=`<div class="pbox on"><b>${T("Premium activo")}</b> · ${leftTxt()} <button class="lnk" id="premMore" type="button">${T("Agregar otro código")}</button></div>`;
+  else b.innerHTML=`<div class="pbox">${PREM.until?`<p class="note" style="color:var(--ink);margin:0 0 10px">${T("Tu Premium venció. Ingresá un código nuevo para seguir.")}</p>`:""}<button class="prim" id="premOpen" type="button">${T("Desbloqueá todo con Premium")}</button><p class="note">${T("Gratis incluye la rutina completa de hoy, el nivel principiante, algunas ideas para cada alimentación y los consejos esenciales.")}</p></div>`;
+  $("newWeek").innerHTML=T("Cambiar comidas de la semana")+(isPrem()?"":LOCK);
+}
+
 function save(){try{localStorage.setItem("combustible3",JSON.stringify(state));}catch(e){}}
 const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m;};
 const fmt=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");};
 const durTxt=d=>d>=60?Math.floor(d/60)+" h"+(d%60?" "+d%60+" min":""):d+" min";
 
 function plan(){
-  const L=LV[state.level],W=toMin(D().wake),B=Math.max(toMin(D().bed),W+120),O=D().over;
-  const cls=D().classes.map(c=>({...c,s:toMin(c.start),e:toMin(c.start)+c.dur})).sort((a,b)=>a.s-b.s);
+  const L=LV[lvl()],W=toMin(D().wake),B=bedAt(D().wake,D().bed),O=D().over;
+  const cls=vis().map(c=>({...c,s:toMin(c.start),e:toMin(c.start)+c.dur})).sort((a,b)=>a.s-b.s);
   const total=cls.reduce((a,c)=>a+c.dur,0),sz=" "+T("Porción {s}.",{s:T(L.sz)}),more=total>=240?" "+T("Sumá más carbohidrato hoy."):"";
   const inC=t=>cls.some(c=>t>c.s&&t<c.e);
-  const sw=D().sw||(D().sw={}),ex=(cat,salt,id)=>{const l=list(cat);return nm(cat,l[(state.sel+salt+(sw[id]||0))%l.length]);};
+  const sw=D().sw||(D().sw={}),ex=(cat,salt,id)=>{const l=list(cat);return nm(cat,l[(state.sel+salt+(isPrem()?(sw[id]||0):0))%l.length]);};
   const foods=[];
   const add=(id,at,t,d)=>foods.push({id,at,t,d});
   const near=(t,g)=>foods.some(f=>Math.abs(f.at-t)<g);
@@ -380,19 +543,21 @@ function plan(){
 }
 
 function renderLevels(){
-  $("levels").innerHTML=LV.map((l,i)=>`<button class="chip" data-l="${i}" aria-pressed="${state.level===i}">${T(l.k)}</button>`).join("");
-  $("lvDesc").textContent=T(LV[state.level].d);
+  $("levels").innerHTML=LV.map((l,i)=>`<button class="chip" data-l="${i}" aria-pressed="${lvl()===i}">${T(l.k)}${i>0&&!isPrem()?LOCK:""}</button>`).join("");
+  $("lvDesc").textContent=T(LV[lvl()].d);
 }
 function renderClasses(){
-  $("classes").innerHTML=D().classes.map((c,i)=>`<div class="row" data-i="${i}">
+  $("classes").innerHTML=vis().map((c,i)=>`<div class="row" data-i="${i}">
 <select data-f="kind" aria-label="${T("Tipo")}">${KINDS.map(k=>`<option value="${k}"${k===c.kind?" selected":""}>${T(k)}</option>`).join("")}</select>
 <input type="time" data-f="start" value="${c.start}" aria-label="${T("Hora de inicio")}">
 <select data-f="dur" aria-label="${T("Duración")}">${DURS.map(d=>`<option value="${d}"${d===c.dur?" selected":""}>${durTxt(d)}</option>`).join("")}</select>
 <button class="x" data-del="${i}" aria-label="${T("Quitar")}">✕</button></div>`).join("");
-  const P=plan(),n=D().classes.length;
+  const P=plan(),n=vis().length;
   let s=n?T("Bailás {d} en {n} {c}.",{d:durTxt(P.total),n:n,c:T(n===1?"clase":"clases")}):T("Sin clases: es un día de descanso.");
   if(P.overlap)s+=" "+T("Hay clases que se superponen.");
-  if(toMin(D().bed)<=toMin(D().wake)+120)s+=" "+T("Revisá la hora de acostarte.");
+  {const w_=toMin(D().wake),b_=toMin(D().bed);if(b_>w_&&b_<w_+120)s+=" "+T("Revisá la hora de acostarte.");}
+  if(D().classes.length>n)s+=" "+T("Tenés más clases guardadas. Con Premium las ves todas.");
+  $("addC").innerHTML=T("+ Agregar clase")+(!isPrem()&&D().classes.length>=2?LOCK:"");
   $("sumry").textContent=s;
 }
 function renderDay(){
@@ -401,12 +566,12 @@ function renderDay(){
   $("dayBar").innerHTML=`<div class="bar">${seg(0,P.W,"sg-s")}${seg(P.B,1440,"sg-s")}${P.cls.map(c=>seg(c.s,c.e,"sg-d")).join("")}${P.foods.map(f=>`<i class="tick" style="left:${pc(f.at).toFixed(2)}%"></i>`).join("")}</div><div class="hours"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div><div class="legend"><span><i style="background:var(--line)"></i>${T("Sueño")}</span><span><i style="background:var(--accent)"></i>${T("Baile")}</span><span><i style="background:var(--sage)"></i>${T("Comida")}</span></div>`;
   $("hint").innerHTML=T("Cambiá la hora de cualquier comida y el resto del día se reajusta. Tus clases no se mueven.")+(Object.keys(D().over).length?' <button class="lnk" id="resetO">'+T("Volver a lo sugerido")+'</button>':"");
   $("timeline").innerHTML=P.items.map(x=>{
-    if(x.type==="food")return `<li><time>${fmt(x.at)}</time><div class="step${D().done[x.id]?" done":""}${x.warn?" warn":""}"><b>${x.t}${x.rec?" + "+T("recuperación"):""}</b><span>${x.d}${x.rec?" "+T("Hace de recuperación después de clase."):""}</span>${x.warn?'<div class="warnt">${T("Coincide con una clase. Elegí otro horario.")}</div>':""}<div class="ctl"><label><input type="checkbox" data-done="${x.id}"${D().done[x.id]?" checked":""}> ${T("Listo")}</label><label>${T("Hora")} <input type="time" data-ft="${x.id}" value="${fmt(x.at)}"></label><button class="lnk" data-swap="${x.id}">${T("Otra idea")}</button>${x.pinned?`<button class="lnk" data-auto="${x.id}">${T("Sugerido")}</button>`:""}</div></div></li>`;
+    if(x.type==="food")return `<li><time>${fmt(x.at)}</time><div class="step${D().done[x.id]?" done":""}${x.warn?" warn":""}"><b>${x.t}${x.rec?" + "+T("recuperación"):""}</b><span>${x.d}${x.rec?" "+T("Hace de recuperación después de clase."):""}</span>${x.warn?`<div class="warnt">${T("Coincide con una clase. Elegí otro horario.")}</div>`:""}<div class="ctl"><label><input type="checkbox" data-done="${x.id}"${D().done[x.id]?" checked":""}> ${T("Listo")}</label><label>${T("Hora")} <input type="time" data-ft="${x.id}" value="${fmt(x.at)}"></label><button class="lnk" data-swap="${x.id}">${T("Otra idea")}${isPrem()?"":LOCK}</button>${x.pinned?`<button class="lnk" data-auto="${x.id}">${T("Sugerido")}</button>`:""}</div></div></li>`;
     return `<li><time>${fmt(x.at)}</time><div class="step ${x.type==="class"?"event":"quiet"}"><b>${x.t}</b><span>${x.d}</span></div></li>`;
   }).join("");
 }
 function renderCups(){
-  const n=LV[state.level].cups;if(state.cups>n)state.cups=n;
+  const n=LV[lvl()].cups;if(state.cups>n)state.cups=n;
   const c=$("cups");
   c.innerHTML=Array.from({length:n},(_,i)=>`<button class="cup" aria-label="${T("Vaso {n}",{n:i+1})}" aria-pressed="${state.cups>i}" data-i="${i}"></button>`).join("");
   c.querySelectorAll(".cup").forEach(b=>b.onclick=()=>{const k=+b.dataset.i+1;state.cups=state.cups===k?k-1:k;save();renderCups();});
@@ -420,24 +585,29 @@ pos:[["Licuado de leche, banana y avena","V"],["Sándwich de pollo con verduras"
 plato:[["Milanesa de pollo al horno con arroz y ensalada","L"],["Fideos con salsa de tomate y carne magra","L"],["Pescado al horno con puré de calabaza","CL"],["Pollo con arroz y verduras salteadas","CL"],["Lentejas con arroz y verduras","VGCL"],["Tarta de espinaca y huevo","V"],["Garbanzos al curry con arroz","VGCL"],["Fideos de arroz salteados con tofu y verduras","VGCL"],["Tortilla de verduras con puré de papa","VCL"],["Guiso de lentejas con zanahoria y papa","VGCL"],["Hamburguesas de lentejas con ensalada y arroz","VGL"],["Polenta con salsa de tomate y queso","VC"],["Salteado de quinoa con verduras y tofu","VGCL"],["Pasta sin TACC con salsa de tomate y pollo","CL"],["Pasta sin TACC con verduras y queso","VC"]],
 mer:[["Fruta con yogur","VC"],["Tostada con queso untable","V"],["Tostada con palta","VGL"],["Licuado de frutas con leche","VC"],["Puñado de frutos secos y una fruta","VGCL"],["Budín de banana casero","V"],["Galletitas de arroz con hummus","VGCL"],["Té con tostadas y mermelada","VGL"],["Queso fresco con dulce de batata","VC"],["Pochoclo casero con poco aceite","VGCL"]]
 };
+const POOL_MORE={"des": [["Tostadas de pan sin TACC con palta y semillas", "VGCL"], ["Licuado de banana, frutos rojos y bebida de almendras", "VGCL"], ["Budín de chía con bebida vegetal y fruta", "VGCL"], ["Polenta cremosa con bebida vegetal, canela y banana", "VGCL"], ["Bowl de quinoa con bebida vegetal, manzana y canela", "VGCL"], ["Tostada sin TACC con manteca de maní y banana", "VGCL"], ["Yogur de coco con frutas y semillas", "VGCL"], ["Panqueques de banana y huevo con mermelada", "VCL"], ["Omelette de verduras con tostada sin TACC", "VCL"]], "pre": [["Rodajas de manzana con manteca de almendras", "VGCL"], ["Galletitas de arroz con manteca de maní y banana", "VGCL"], ["Dátiles rellenos con manteca de maní", "VGCL"]], "dur": [["Higos secos y almendras", "VGCL"], ["Jugo de naranja diluido con una pizca de sal", "VGCL"], ["Mango o ananá en trozos", "VGCL"]], "pos": [["Bowl de arroz, garbanzos y verduras asadas", "VGCL"], ["Papa o batata al horno con porotos negros y palta", "VGCL"], ["Quinoa con lentejas, zanahoria y espinaca", "VGCL"], ["Licuado verde de espinaca, banana y bebida de almendras con chía", "VGCL"], ["Crema de calabaza con garbanzos tostados", "VGCL"], ["Tortillas de maíz con porotos negros, palta y tomate", "VGCL"], ["Arroz con pollo desmenuzado y verduras", "CL"], ["Ensalada de atún, papa y huevo duro", "CL"]], "plato": [["Arroz con porotos negros, choclo y pimiento", "VGCL"], ["Sopa de verduras con lentejas y arroz", "VGCL"], ["Polenta con salsa de tomate y champiñones salteados", "VGCL"]], "mer": [["Fruta con manteca de almendras", "VGCL"], ["Compota de manzana con canela y nueces", "VGCL"], ["Tostadas de arroz con palta y tomate", "VGCL"], ["Bolitas de dátiles y coco", "VGCL"], ["Zanahoria y pepino con hummus", "VGCL"], ["Muffin de banana y harina de arroz", "VCL"]]};
+for(const c in POOL_MORE)POOL[c].push(...POOL_MORE[c]);
 const CATS=[["des","Desayuno","Para empezar el día"],["pre","Antes de bailar","Carbohidrato fácil"],["dur","Durante ensayos","Energía rápida"],["pos","Después de bailar","Recuperación"],["plato","Almuerzo y cena","Plato base"],["mer","Merienda","Entre comidas"]];
 const DIETS=[["","Como de todo"],["V","Vegetariana"],["G","Vegana"],["C","Celíaca (sin TACC)"],["L","Sin lactosa"]];
-const okDiet=f=>state.diets.every(d=>f.includes(d));
+const okDiet=f=>dietsE().every(d=>f.includes(d));
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const FREE_DIET_CAP=2;
+const fullCount=cat=>POOL[cat].filter(([,f])=>okDiet(f)).length||POOL[cat].length;
 function list(cat){
   const all=POOL[cat].map((p,i)=>[p[0],p[1],i]);let l=all.filter(([,f])=>okDiet(f));
   if(!l.length)l=all;
+  if(!isPrem()&&state.diets.length)return l.slice(0,FREE_DIET_CAP);
   const r=rng(state.seed*977+[...cat].reduce((a,c)=>a+c.charCodeAt(0),0));
   for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]];}
   return l;
 }
 function renderIdeas(){
-  const chipH=a=>a.map(([k,n])=>`<button class="chip" data-diet="${k}" aria-pressed="${k?state.diets.includes(k):!state.diets.some(d=>d==="V"||d==="G")}">${T(n)}</button>`).join("");
-  $("diets").innerHTML=chipH(DIETS.slice(0,3))+'<span class="note" style="flex-basis:100%;margin-top:4px">'+T("Además, si corresponde")+'</span>'+chipH(DIETS.slice(3));$("dietNote").hidden=!state.diets.includes("C");
+  const chipH=a=>a.map(([k,n])=>`<button class="chip" data-diet="${k}" aria-pressed="${k?dietsE().includes(k):!dietsE().some(d=>d==="V"||d==="G")}">${T(n)}</button>`).join("");
+  $("diets").innerHTML=chipH(DIETS.slice(0,3))+'<span class="note" style="flex-basis:100%;margin-top:4px">'+T("Además, si corresponde")+'</span>'+chipH(DIETS.slice(3));$("dietNote").hidden=!dietsE().includes("C");
   $("ideaList").innerHTML=CATS.map(([id,h,tag])=>{
-    const l=list(id),o=(state.offs[id]||0)*4;
+    const l=list(id),o=(isPrem()?(state.offs[id]||0):0)*4;
     const show=Array.from({length:Math.min(4,l.length)},(_,i)=>nm(id,l[(o+i)%l.length]));
-    return `<div class="card"><span class="tag">${T(tag)}</span><h3>${T(h)}</h3><ul>${show.map(x=>`<li>${x}</li>`).join("")}</ul><button class="lnk" data-more="${id}">${T("Otras ideas")}</button></div>`;
+    return `<div class="card"><span class="tag">${T(tag)}</span><h3>${T(h)}</h3><ul>${show.map(x=>`<li>${x}</li>`).join("")}</ul>${l.length>4?`<button class="lnk" data-more="${id}">${T("Otras ideas")}${isPrem()?"":LOCK}</button>`:(!isPrem()&&state.diets.length&&fullCount(id)>l.length)?`<button class="lnk" data-more="${id}">${T("Con Premium: {n} opciones más",{n:fullCount(id)-l.length})}${LOCK}</button>`:`<p class="note" style="margin:8px 0 0">${T("Estas son todas las opciones para tu alimentación.")}</p>`}</div>`;
   }).join("");
 }
 
@@ -451,22 +621,23 @@ const LEARN = [
  {q:"Señales de que no estás comiendo lo suficiente", a:"<ul><li>Cansancio constante o lesiones repetidas</li><li>Menstruación irregular o ausente</li><li>Frío todo el tiempo, mareos o mal humor</li><li>Dormir mal o enfermarte seguido</li></ul><p>Se conoce como baja disponibilidad de energía. Es común en la danza y tiene solución. Consultá a un médico deportivo o a un nutricionista.</p>"}
 ];
 function renderStatic(){
-  document.getElementById("learn").innerHTML = (LANG==="es"?LEARN:LX[LANG]).map(x=>
-    `<details><summary>${x.q}</summary>${x.a}</details>`).join("");
+  document.getElementById("learn").innerHTML = (LANG==="es"?LEARN:LX[LANG]).map((x,i)=>FREE_LEARN.includes(i)||isPrem()?
+    `<details><summary>${x.q}</summary>${x.a}</details>`:`<button type="button" class="lockrow" data-lk>${x.q}${LOCK}</button>`).join("")+((CONFIG.ebookUrl&&isPrem())?`<div class="card"><h3>${T("Tu ebook")}</h3><a class="prim" href="${CONFIG.ebookUrl}" target="_blank" rel="noopener">${T("Abrir ebook")}</a></div>`:"");
 }
 function renderDays(){
-  $("days").innerHTML=ORD.map(i=>`<button data-d="${i}" aria-pressed="${state.sel===i}"${i===TODAY?' class="today"':""}>${T(DN[i]).slice(0,3)}</button>`).join("");
+  $("days").innerHTML=ORD.map(i=>`<button data-d="${i}" aria-pressed="${state.sel===i}"${i===TODAY?' class="today"':""}>${T(DN[i]).slice(0,3)}${i!==TODAY&&!isPrem()?LOCK:""}</button>`).join("");
   $("dayName").textContent=T(DN[state.sel])+(state.sel===TODAY?" "+T("(hoy)"):"");
   $("wake").value=D().wake;$("bed").value=D().bed;
+  $("copyTo").hidden=!isPrem();$("copyLock").hidden=isPrem();$("copyLock").innerHTML=T("Copiar este día a…")+LOCK;
   renderTypes();
 }
 function renderTypes(){
-  $("dtype").innerHTML=Object.entries(PRE).map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${D().type===k}">${T(v.n)}</button>`).join("");
+  $("dtype").innerHTML=Object.entries(PRE).map(([k,v])=>`<button class="chip" data-t="${k}" aria-pressed="${D().type===k&&(k!=="largo"||isPrem())}">${T(v.n)}${k==="largo"&&!isPrem()?LOCK:""}</button>`).join("");
 }
 function touch(){D().type="custom";D().done={};save();renderTypes();renderClasses();renderDay();}
-function renderAll(){renderDays();renderLevels();renderClasses();renderDay();renderCups();renderIdeas();}
-$("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;state.sel=+b.dataset.d;save();renderAll();};
-$("dtype").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t,d=D();d.type=k;d.classes=PRE[k].c.map(c=>({...c}));d.done={};save();renderTypes();renderClasses();renderDay();};
+function renderAll(){if(!isPrem())state.sel=TODAY;renderStatic();renderDays();renderLevels();renderClasses();renderDay();renderCups();renderIdeas();renderPrem();}
+$("days").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;if(!isPrem()&&+b.dataset.d!==TODAY){openPrem("week");return;}state.sel=+b.dataset.d;save();renderAll();};
+$("dtype").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t,d=D();if(k==="largo"&&!isPrem()){openPrem("longday");return;}d.type=k;d.classes=PRE[k].c.map(c=>({...c}));d.done={};save();renderTypes();renderClasses();renderDay();};
 const fillCopy=()=>{$("copyTo").innerHTML='<option value="">'+T("Copiar este día a…")+'</option><option value="wk">'+T("Lunes a viernes")+'</option><option value="we">'+T("Sábado y domingo")+'</option><option value="all">'+T("Todos los días")+'</option>';};
 $("copyTo").onchange=e=>{
   const g={wk:[1,2,3,4,5],we:[6,0],all:[0,1,2,3,4,5,6]}[e.target.value];if(!g)return;
@@ -474,9 +645,10 @@ $("copyTo").onchange=e=>{
   g.forEach(i=>{if(i!==state.sel){const c=JSON.parse(src);c.done={};state.days[i]=c;}});
   e.target.value="";save();$("copyMsg").textContent=T("Listo, copiado.");setTimeout(()=>$("copyMsg").textContent="",2500);
 };
-$("levels").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;state.level=+b.dataset.l;save();renderLevels();renderDay();renderCups();};
+$("levels").onclick=e=>{const b=e.target.closest("[data-l]");if(!b)return;if(+b.dataset.l>0&&!isPrem()){openPrem("level");return;}state.level=+b.dataset.l;save();renderLevels();renderDay();renderCups();};
 ["wake","bed"].forEach(id=>$(id).onchange=e=>{if(!e.target.value)return;D()[id]=e.target.value;save();renderClasses();renderDay();});
 $("addC").onclick=()=>{
+  if(!isPrem()&&D().classes.length>=2){openPrem("classes");return;}
   const last=D().classes.map(c=>toMin(c.start)+c.dur).sort((a,b)=>b-a)[0];
   D().classes.push({kind:"Clase",start:fmt(Math.min((last||540)+60,1380)),dur:90});
   touch();
@@ -496,7 +668,7 @@ $("timeline").addEventListener("change",e=>{
   if(t.dataset.done){D().done[t.dataset.done]=t.checked;save();renderDay();}
   else if(t.dataset.ft&&t.value){D().over[t.dataset.ft]=t.value;save();renderClasses();renderDay();}
 });
-$("timeline").addEventListener("click",e=>{const w=e.target.dataset.swap;if(w){const s=D().sw||(D().sw={});s[w]=(s[w]||0)+1;save();renderDay();return;}const a=e.target.dataset.auto;if(a){delete D().over[a];save();renderClasses();renderDay();}});
+$("timeline").addEventListener("click",e=>{const w=e.target.closest("[data-swap]")?e.target.closest("[data-swap]").dataset.swap:null;if(w){if(!isPrem()){openPrem(state.diets.length?"diet":"ideas");return;}const s=D().sw||(D().sw={});s[w]=(s[w]||0)+1;save();renderDay();return;}const a=e.target.dataset.auto;if(a){delete D().over[a];save();renderClasses();renderDay();}});
 $("hint").addEventListener("click",e=>{if(e.target.id==="resetO"){D().over={};save();renderClasses();renderDay();}});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
@@ -504,9 +676,22 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   window.scrollTo(0,0);
 });
 $("lang").innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join("");$("lang").onchange=e=>{LANG=e.target.value;state.lang=LANG;save();applyLang();};applyLang();
+
+$("premBox").onclick=e=>{if(e.target.closest("#premOpen,#premMore"))openPrem();};
+$("copyLock").onclick=()=>openPrem("copy");
+$("learn").onclick=e=>{if(e.target.closest("[data-lk]"))openPrem("learn");};
+$("premX").onclick=closePrem;
+$("premDlg").addEventListener("click",e=>{if(e.target!==$("premDlg"))return;const r=$("premDlg").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePrem();});
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("actBtn").click();}});
+$("actBtn").onclick=()=>{
+  const r=activate($("code").value),M={bad:"Revisá el código: no es válido.",used:"Este código ya se usó en este dispositivo.",active:"Este código ya está activo.",ok:"¡Listo! Premium activo por 30 días."};
+  $("codeMsg").textContent=T(M[r]);$("codeMsg").className="note "+(r==="ok"||r==="active"?"okm":"errm");
+  if(r==="ok"){renderAll();setTimeout(closePrem,1500);}
+};
 $("diets").onclick=e=>{const b=e.target.closest("[data-diet]");if(!b)return;const k=b.dataset.diet;if(k==="V"||k==="G"||!k){state.diets=state.diets.filter(x=>x!=="V"&&x!=="G");if(k)state.diets.push(k);}else{const i=state.diets.indexOf(k);if(i<0)state.diets.push(k);else state.diets.splice(i,1);}save();renderIdeas();renderDay();};
-$("ideaList").onclick=e=>{const b=e.target.closest("[data-more]");if(!b)return;const k=b.dataset.more;state.offs[k]=(state.offs[k]||0)+1;save();renderIdeas();};
-$("newWeek").onclick=()=>{state.seed++;state.offs={};Object.values(state.days).forEach(d=>d.sw={});save();renderIdeas();renderDay();$("nwMsg").textContent=T("Listo: ahora tenés comidas nuevas para la semana.");setTimeout(()=>$("nwMsg").textContent="",3500);};
+$("ideaList").onclick=e=>{const b=e.target.closest("[data-more]");if(!b)return;if(!isPrem()){openPrem(state.diets.length?"diet":"ideas");return;}const k=b.dataset.more;state.offs[k]=(state.offs[k]||0)+1;save();renderIdeas();};
+$("newWeek").onclick=()=>{if(!isPrem()){openPrem("ideas");return;}state.seed++;state.offs={};Object.values(state.days).forEach(d=>d.sw={});save();renderIdeas();renderDay();$("nwMsg").textContent=T("Listo: ahora tenés comidas nuevas para la semana.");setTimeout(()=>$("nwMsg").textContent="",3500);};
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
 </html>
