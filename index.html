@@ -110,6 +110,7 @@ select{font:500 .95rem "Instrument Sans",sans-serif;padding:9px 10px;border:1.5p
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lk{width:.95em;height:.95em;vertical-align:-.12em;margin-left:6px;flex:none}
 .days .lk{position:absolute;top:3px;right:3px;width:9px;height:9px;margin:0;opacity:.75}
+.prim.wa{display:block;margin-top:10px;text-align:center;background:transparent;color:var(--accent);border:2px solid var(--accent)}
 .prim{display:inline-block;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 18px;font:600 1rem "Instrument Sans",sans-serif;cursor:pointer;text-decoration:none}
 .prim:focus-visible,.dx:focus-visible,.lockrow:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pbox{background:var(--soft);border-radius:16px;padding:14px 16px;margin:0 0 18px}
@@ -213,6 +214,7 @@ dialog::backdrop{background:rgba(20,24,26,.6)}
   <ul id="premList"></ul>
   <p class="price" id="premPrice" hidden></p>
   <a class="prim" id="buyBtn" hidden target="_blank" rel="noopener"></a>
+  <a class="prim wa" id="waBtn" hidden target="_blank" rel="noopener"></a>
   <div class="codebox">
     <label for="code" id="codeLbl"></label>
     <div class="row" style="margin:0"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CB-XXXX-XXXX"><button type="button" class="prim" id="actBtn"></button></div>
@@ -338,6 +340,7 @@ const TR=[
 ["Todos los consejos de nutrición de Aprender", "All the nutrition tips in Learn", "Todas as dicas de nutrição em Aprender"],
 ["Un ebook de regalo", "A free ebook as a bonus", "Um ebook de brinde"],
 ["Comprar Premium", "Get Premium", "Comprar Premium"],
+["Pagar por Mercado Pago (WhatsApp)", "Pay with Mercado Pago (WhatsApp)", "Pagar com Mercado Pago (WhatsApp)"],
 ["Tu código de activación", "Your activation code", "Seu código de ativação"],
 ["Activar", "Activate", "Ativar"],
 ["Cerrar", "Close", "Fechar"],
@@ -411,7 +414,7 @@ function applyLang(){
   fillCopy();$("lang").value=LANG;renderStatic();renderAll();
 }
 const D=()=>state.days[state.sel];
-const CONFIG={price:"US$12",buyUrl:"",showEbook:false,ebookUrl:"",days:30};
+const CONFIG={price:"US$12",buyUrl:"https://pay.hotmart.com/U108710238U",waNumber:"5491144179990",waText:"Hola! Quiero el Premium de Combustible",showEbook:false,ebookUrl:"",days:30};
 const HASHES=["323f401d8d0aa4bd87cc0eb0961dcac5915e78673eaa1dba12da8e9abb65083f", "23f59750b4f7820d84aebc879867a02e14c5c25dde31e3c6ae5143563bc92653", "2f688d1c2b1055ae4fc8df8df5867b4885fad50fdfa3bc3244bcb42cac6c27b7", "d31bb072459a5e2a3b0b90b947c04b9983a5f69cfeb367e89148f1ed212a323d", "42508b32e3aaf73eb681c71fbe047c214180c8f8c421d1b92f5343e638f2decc", "16cefd7cc9fb2104f8ed3269bd16d8a9d366f03c74b5bb04d3344616af67f30d", "31c362c03a08f6c2fc25dcd1d7e6ae771b16175ec054aba9b40f2d97f7ae6c63", "af782e965218182911ee07fcec53ca8cfd5a79fa7da404dd322a9c336ea42c83", "3f6240e871e8afedadae069b165683c34a444750d362c807db63bd63d1803765", "342c12245bbcc85f385049419f01f907a12ac75b6f3de707574bdcd38fa484f4", "ca21d31047508ec082ee0c6f9b5f9b2260f65c5fdc65f2dc80144fa3dbd1def0", "13a9301124b8057f129d8bb7b4824095d2581aae5aa6f5c28d82beb7b2de2f2c", "e117d0213b92fdcecb50c08a9af85493499baeb23d5c9057c49735e322c374b3", "5a930e81884a3c06e8e0fec35ff9f4856d018739131f7d15441b1c19d5bd8834", "9784d45025ae3e53056f8ac15c1dfaabb67ee0758e5fafa89411336412918071", "c6989ebdf856804740e8056ee6719f55d8e8e674f1566b72c8b2bb5719c8a61a", "1405cce515c948c3f01af275d635272676615ce2d1c12fe95dbe17dd60b4f691", "46d91ccf559a718d5f91a9b150e55c356e5d06f4bdfca063e599b4667bdb96a9", "5b7bf38c512356c426262a156afd880e0f057f2c99626bf277c62b22cfd91c66", "05c641685dc365fad05317248ac03685b2a583220ef13bd95b3de55fc1818512", "6ff680b44facef972a6fba15604af3ddb48385ab47c58ea83306ce3ec61717a5", "e2b60fe4964d492b129e2d5fe0e4b6b321bc5ff62ed9815b1347c55854955602", "425dc267d0cb1877fe184b7586a72fd411fe4134c34cd3da6b3b5f59257761dc", "7411c186a02fbb9818e622cb16c8111024d4ca634af0b63fd35b40aae4b97274", "48fcad514e4833c27f83fa6d7cbc10f8cb2b24fdee49b5a398e6f5a8446aecf4", "62f2928ea45b5be99537d716f00409daab4fe70c7599f87c2500adce158951f6", "0b97f9bb697ce05884ae6aee07d423e5283a17f8c4c6f866ea3d3fcaa2c50a42", "0c02e99afec7ce8f174fb8c8ab93c4493a20d72b6fb91f07075b0d9afc5f333c", "22616ef6cc76e04e2bfc372ae9fa53c937bd88e8cd5fa948b8f40fe606109027", "c1bea56f140309f4b22822efc35b136cc11376f4d6a14f59ab1c018676b1d116", "6c2c8a2b7a536aa9dc9b7efb06c1e9e1bfc35fa7845d76c2edbf0cb8bd51c850", "0ab580d57211647d4b4669667faff7b1638f1770fb1a366fae85c999d52eeb35", "a067bd229ecb36b087c88081fbc3303e53a5a46a37f947ff608b9b614a5716bc", "556ea0d3e440bb7bb46910be9121c472c1d3d061e35fdc43ff16de1c169e64b3", "8b09d3ba808bfa782f86f7fedfe0c76437d3306924aa1d17a992a97586712f72", "8d08bb060986ae3d08b11994d35851ee9b8c2b1209499fbf5d740f503c572ce0", "5704ef4c5c89b74a1bd1282ce3fba2383ed9d10502979d01b9deaa77806e2c08", "eefacddb13df69273aa150ac7d4c049807754be9fbd33f51846f94e2628dd508", "36d7373cf73d2ec5fcf1ed786ee54cd04ee23752202658601ee9f44ed898321c", "024aebd1165e434593cec9b1a4b5e4d8bbfa134a125d3feb14267c613f38c024", "760d4788304367c2b5bbaa07851bfef1c64d72ac238aa5e95cab3f73ad766b8e", "1ccef3980b2c5ee939ca6940fc8f6c2bbfec2e4ceb103105f3ea3c0ad2e1a9c3", "104b51f3509ece6d1c30296c85110e3669e91cb91c1ef62533c497e8f305657b", "252a2ee1b1bbefcb5e55a9e8bb32419842764b8abf2efdabaaa2dc7ff51ab16f", "f93b1409b0447215c898234de1fb03f749a45df352fcb4062667b12269889c3a", "57384e9b514313b5f80155d700f22bb21d7bf5a9448436660f745d365da914e2", "592357b644fafaad4b75fcf517a2f23bc5d330da7a23c93734a6805936be81db", "b25f13b1cc658d9cf765e3255bb025f80b7bbf5676bae8f54331335a3b6adb45", "1aa7b829fc8245d96b4b138341df59c708c53da5744e04e27918ba6801dc33ac", "27c8d9d75141f3e527c55b17d8f34544d905d3d51db6a7ae0c2a81b2b1d38963", "3f2042476044751a0001b434ee13dd014f86761d2adc98416ca0f0ddbc7d5e33", "688d55294b052cc23167b55db3d9e92b7eb9e90eef234cb272551660e86dc75c", "27e3d4ebf752a1dba1fe0c6b10e114f26741c65289fb604a461950d214b2fc2a", "4e3d1cc682a56fece11ca68557b561bfcfaba4d73257e213d5ed01fdff33da52", "117a6f9c450c97d539ed367d1558f9873738e4a1cb0953a7220e48af66c3cd85", "81dc671225a0f445217c8413b96e2c83fb8d442f3b2e09d19f8919af6bff4c00", "5f0428d738650ae57e201b9f8872aed2f94bed99c0db5ded465d7168ae737954", "262404e47d8929ce118ebe82eeba9585f7c82ae77d561ea38dbc09e760455c46", "e20f9bb9edcdf745573dbed44fd2785e8cdf584c599c751ce7b4aee39487e3a4", "2705697bf1dfcff834a187f28211ad2da6521b887c03dcdd079ebda10b403146"];
 function sha256(s){
   const m=[],e=unescape(encodeURIComponent(s));for(let i=0;i<e.length;i++)m.push(e.charCodeAt(i));
@@ -467,6 +470,7 @@ function renderDlg(){
   $("premList").innerHTML=it.map(s=>`<li>${T(s)}</li>`).join("");
   $("premPrice").hidden=!CONFIG.price;$("premPrice").textContent=CONFIG.price;
   $("buyBtn").hidden=!CONFIG.buyUrl;if(CONFIG.buyUrl){$("buyBtn").href=CONFIG.buyUrl;$("buyBtn").textContent=T("Comprar Premium");}
+  $("waBtn").hidden=!CONFIG.waNumber;if(CONFIG.waNumber){$("waBtn").href="https://wa.me/"+CONFIG.waNumber+"?text="+encodeURIComponent(CONFIG.waText||"");$("waBtn").textContent=T("Pagar por Mercado Pago (WhatsApp)");}
   $("codeLbl").textContent=T("Tu código de activación");$("actBtn").textContent=T("Activar");
   $("premFine").textContent=T("Cada código se usa una sola vez y dura 30 días desde que lo activás.");
   $("premPro").textContent=T("Combustible no reemplaza la consulta con un profesional de la salud.");
